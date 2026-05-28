@@ -6,32 +6,45 @@ class Load extends Phaser.Scene {
     preload() {
         this.load.setPath("./assets/");
 
-        // Load characters spritesheet
-        this.load.atlas("platformer_characters", "tilemap-characters-packed.png", "tilemap-characters-packed.json");
+        this.load.atlas(
+            "platformer_characters",
+            "tilemap-characters-packed.png",
+            "tilemap-characters-packed.json"
+        );
 
-        // Load tilemap information
-        this.load.image("tilemap_tiles", "tilemap_packed.png");                         // Packed tilemap
-        this.load.tilemapTiledJSON("platformer-level-1", "platformer-level-1.tmj");   // Tilemap in JSON
+        this.load.tilemapTiledJSON("platformerimplementation", "platformerimplementation.tmj");
 
-        // Load the tilemap as a spritesheet
+       
+        this.load.image("industrial_tiles", "tilemap_packed_industrial.png");
+        this.load.image("food_tiles", "tilemap_packed_food.png");
+        this.load.image("tilemap_tiles", "tilemap_packed.png");
+        this.load.image("interface_tiles", "tilemap_packed_interface.png");
+
+        this.load.spritesheet("industrial_sheet", "tilemap_packed_industrial.png", {
+            frameWidth: 18,
+            frameHeight: 18
+        });
+
+        this.load.spritesheet("food_sheet", "tilemap_packed_food.png", {
+            frameWidth: 18,
+            frameHeight: 18
+        });
+
         this.load.spritesheet("tilemap_sheet", "tilemap_packed.png", {
             frameWidth: 18,
             frameHeight: 18
         });
 
-        // Oooh, fancy. A multi atlas is a texture atlas which has the textures spread
-        // across multiple png files, so as to keep their size small for use with
-        // lower resource devices (like mobile phones).
-        // kenny-particles.json internally has a list of the png files
-        // The multiatlas was created using TexturePacker and the Kenny
-        // Particle Pack asset pack.
-        this.load.multiatlas("kenny-particles", "kenny-particles.json");
+        this.load.spritesheet("interface_sheet", "tilemap_packed_interface.png", {
+            frameWidth: 18,
+            frameHeight: 18
+        });
     }
 
     create() {
         this.anims.create({
-            key: 'walk',
-            frames: this.anims.generateFrameNames('platformer_characters', {
+            key: "walk",
+            frames: this.anims.generateFrameNames("platformer_characters", {
                 prefix: "tile_",
                 start: 0,
                 end: 1,
@@ -43,7 +56,7 @@ class Load extends Phaser.Scene {
         });
 
         this.anims.create({
-            key: 'idle',
+            key: "idle",
             defaultTextureKey: "platformer_characters",
             frames: [
                 { frame: "tile_0000.png" }
@@ -52,18 +65,13 @@ class Load extends Phaser.Scene {
         });
 
         this.anims.create({
-            key: 'jump',
+            key: "jump",
             defaultTextureKey: "platformer_characters",
             frames: [
                 { frame: "tile_0001.png" }
-            ],
+            ]
         });
 
-         // ...and pass to the next Scene
-         this.scene.start("platformerScene");
-    }
-
-    // Never get here since a new scene is started in create()
-    update() {
+        this.scene.start("platformerScene");
     }
 }
